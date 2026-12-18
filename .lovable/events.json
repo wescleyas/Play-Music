@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.artist_search": {
+      "event_schema_version": 1,
+      "description": "An artist catalog search returns successfully, including empty results. No search text is recorded.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "has_results"
+        ],
+        "properties": {
+          "has_results": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "project.cd_download_clicked": {
+      "event_schema_version": 1,
+      "description": "The user clicks Baixar CD and opens the existing album preview.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    "project.sua_musica_album_opened": {
+      "event_schema_version": 1,
+      "description": "The user confirms opening the matching Sua Música album; native records successful browser launch, web records the outbound link action, not destination loading.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "platform"
+        ],
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "web",
+              "native"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

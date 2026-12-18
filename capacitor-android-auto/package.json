@@ -1,0 +1,9 @@
+{
+  "name": "capacitor-android-auto",
+  "version": "1.0.0",
+  "description": "Music Online: Android Auto album and song browsing for the Capacitor app.",
+  "main": "index.js",
+  "license": "MIT",
+  "capacitor": { "android": { "src": "android" } },
+  "peerDependencies": { "@capacitor/core": ">=8" }
+}

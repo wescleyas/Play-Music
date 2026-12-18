@@ -1,0 +1,22 @@
+- Offline shell: vite-plugin-pwa, registered only via `src/lib/pwa-register.ts` (blocks dev/iframes/previews), so previews never go stale.
+- Buffer only MP3 header/trailer blocks for full metadata parsing and skip non-album frame payloads when staging folders; keep native queries folder-scoped and scan differences indexed, so device I/O and large-library work stay bounded.
+- The "Sobre" screen renders `src/lib/app-features.ts`; update that list (and its date) in the same change whenever a user-facing feature is added, changed or removed, so the screen always matches the app.
+- Gate audio prefetch while a device song plays with `src/lib/data-saver.ts`; artwork uses its separate network policy so cover downloads do not change audio data-saving behavior.
+- Keep Sua Música matching in pure helpers and fetch its public metadata in a server-only helper; unresolved releases show unavailable/retry states rather than opening an unrelated CD.
+- When Sua Música has no matching CD, offer exact artist+title searches on official stores and streaming services from the pure `album-alternatives` helper, so users always get a legal path and never a dead end or unlicensed download.
+- Device hydration reads metadata/keys only; player-owned `device-playback` caches at most three stored audio URLs, so unplayed files do not delay startup.
+- Device metadata uses individual ordered track rows with v4 migration and atomic incremental download commits; artwork bytes stay separate, so downloads do not rewrite growing snapshots.
+- Transfer queues bound completed/committing results with backpressure, so parallel transfers do not retain whole albums.
+- Offline downloads use downstream/memory tuning from `offline-download` and small completion-order commits with one album progress panel, so slow tracks do not block durable copies or duplicate feedback.
+- Public catalog metadata caches are bounded and short-lived; provider results and limits are explicit, while license validation stays fresh to preserve download rights.
+- ZIP exports share the incremental `music-zip` consumer, so browser exports do not build an album-wide byte map or synchronously compress it.
+- Resume queue writes happen on identity changes; position ticks are separate, and balanced audio/preload resources close on teardown to avoid orphan playback work.
+- Cloud uploads: connection-tuned concurrency and duplicate skipping live in pure `upload-tuning`; files over 6 MB use resumable (TUS) uploads; covers upload after songs; wake lock holds the screen during imports, so slow or dropped networks never restart whole files.
+- Catalog results use one direct YouTube Music action; `youtube-links` validates shared URLs and `use-youtube-handoff` receives PWA/native shares and clipboard returns into the existing unsaved link form, so external pages are never intercepted or downloaded.
+- Route playback through the player hook and official YouTube bridge; playlist skips use nextVideo/previousVideo without changing external links, while single videos use the app queue. Subscribe to time outside workspace renders and advertise track skips to media sessions so all controls share transport state.
+- Individual external-link covers reuse the review dialog scoped to one track and owner-scoped device artwork keys; include link-only collections for independent general artwork review but never inherit shared album art, so one replacement cannot affect other links or private cloud records.
+- New links resolve official YouTube thumbnails or identity-matched catalog art server-side with bounded allowlisted image reads; device saves guard owner/deletion/manual revisions, so automatic covers never replace a user's choice or block link creation.
+
+- Present collection artwork separately through the library album-cover map; external tracks keep individual covers, so editing the Links collection never replaces its children.
+- Read current YouTube track titles only from the validated official iframe bridge and clear them on link/playlist transitions, so playlist labels stay accurate without metadata polling.
+- Cloud covers (albums and links) use versioned storage paths recorded on the row; device caches key on that path and a per-owner realtime UPDATE subscription refetches the library, so other devices pick up changes.

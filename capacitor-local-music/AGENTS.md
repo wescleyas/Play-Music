@@ -1,0 +1,1 @@
+- Android imports use LocalMusic document trees, not browser pickers, to read subfolders; only enumerated URIs may be read.

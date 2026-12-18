@@ -1,0 +1,9 @@
+{
+  "name": "capacitor-local-music",
+  "version": "1.0.0",
+  "description": "Music Online: lists the phone's music folders and plays their songs in place.",
+  "main": "index.js",
+  "license": "MIT",
+  "capacitor": { "android": { "src": "android" } },
+  "peerDependencies": { "@capacitor/core": ">=8" }
+}
